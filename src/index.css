@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-color: #f4f5f7;
+    --surface-color: #ffffff;
+    --surface-border: #e5e7eb;
+    --primary-color: #6f32f2;
+    --primary-transparent: rgba(111, 50, 242, 0.1);
+    --secondary-color: #25c74b;
+    --text-primary: #131314;
+    --text-secondary: #5e626a;
+    --error-color: #ff5252;
+    --warning-color: #ff9800;
+  }
+
+  .dark {
+    --bg-color: #131314;
+    --surface-color: #262628;
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --primary-color: #6f32f2;
+    --primary-transparent: rgba(111, 50, 242, 0.14);
+    --secondary-color: #25c74b;
+    --text-primary: #ffffff;
+    --text-secondary: #9e9e9e;
+    --error-color: #ff5252;
+    --warning-color: #ff9800;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@keyframes vpnPulse {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(0.95);
+  }
+}
+
+.animate-vpn-pulse {
+  animation: vpnPulse 1s infinite ease-in-out;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeInSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
